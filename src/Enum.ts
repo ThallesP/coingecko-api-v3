@@ -33,6 +33,7 @@ export enum API_ROUTES {
   EXCHANGE_RATES = "/exchange_rates",
   GLOBAL = "/global",
   GLOBAL_DEFI = "/global/decentralized_finance_defi",
+  ONCHAIN_TOKEN_SUPPLY = "/onchain/networks/{network}/tokens/{token_address}",
 }
 
 export type PLATFORMS = "ethereum" | "tron";

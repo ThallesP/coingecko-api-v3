@@ -26,6 +26,7 @@ import {
   Options,
   HttpResponse,
   SearchResponse,
+  OnChainTokenSupplyResponse,
 } from "./Interface";
 
 /**
@@ -546,6 +547,35 @@ valid values: true, false
   }) {
     return this.makeRequest<CoinMarketChartResponse>(
       API_ROUTES.CONTRACT_MARKET_CHART_RANGE,
+      input
+    );
+  }
+
+  /**
+   * Retrieve on-chain token supply data for a given network and token address.
+   *
+   * @see https://www.coingecko.com/api/documentations/v3#/onchain/get_onchain_networks__network__tokens__token_address_
+   * @category Onchain
+   * @param input.network The target blockchain network identifier (e.g., ethereum, polygon-pos).
+   * @param input.token_address The token contract address on the specified network.
+   * @param input.include Optional list (comma-separated string or array) of related resources to include in the response.
+   * @returns {OnChainTokenSupplyResponse}
+   */
+  public async onChainTokenSupply(input: {
+    network: string;
+    token_address: string;
+    include?: string | string[];
+    [key: string]:
+      | string
+      | number
+      | boolean
+      | string[]
+      | number[]
+      | boolean[]
+      | undefined;
+  }) {
+    return this.makeRequest<OnChainTokenSupplyResponse>(
+      API_ROUTES.ONCHAIN_TOKEN_SUPPLY,
       input
     );
   }

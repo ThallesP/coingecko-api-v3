@@ -502,6 +502,46 @@ export interface ExchangeRatesResponse {
   }
 }
 
+export interface OnChainTokenSupplyAttributes {
+  address: string;
+  name: string;
+  symbol: string;
+  network_id: string;
+  decimals?: string;
+  total_supply?: string;
+  circulating_supply?: string;
+  circulating_market_cap?: string;
+  fully_diluted_valuation?: string;
+  price_usd?: string;
+  fdv?: string;
+  volume_usd?: string;
+  total_reserves?: string;
+  total_reserves_usd?: string;
+  last_updated_at?: string;
+  [key: string]: unknown;
+}
+
+export interface OnChainTokenSupplyData {
+  id: string;
+  type: string;
+  attributes: OnChainTokenSupplyAttributes;
+  relationships?: Record<string, unknown>;
+}
+
+export interface OnChainTokenSupplyIncludedResource {
+  id: string;
+  type: string;
+  attributes?: Record<string, unknown>;
+  relationships?: Record<string, unknown>;
+}
+
+export interface OnChainTokenSupplyResponse {
+  data: OnChainTokenSupplyData;
+  included?: OnChainTokenSupplyIncludedResource[];
+  meta?: Record<string, unknown>;
+  links?: Record<string, string | null>;
+}
+
 export interface GlobalData {
   active_cryptocurrencies: number;
   upcoming_icos: number;
